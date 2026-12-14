@@ -1,0 +1,65 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    @if (error()) {
+      <div class="alert alert-danger">{{ error() }}</div>
+    }
+
+    @if (cliente(); as c) {
+      <div class="card border-0 shadow rounded-4 overflow-hidden">
+        <div class="bg-primary bg-gradient text-white text-center p-4">
+          <div class="bg-white text-primary rounded-circle d-inline-flex align-items-center justify-content-center fs-2 fw-bold mb-3"
+               style="width: 5rem; height: 5rem" aria-hidden="true">
+            {{ c.nombre_completo.charAt(0).toUpperCase() }}
+          </div>
+          <h1 class="h4 mb-1">{{ c.nombre_completo }}</h1>
+          <span class="badge rounded-pill text-bg-light">{{ c.empresa }}</span>
+        </div>
+
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex align-items-center gap-3 p-3">
+            <i class="bi bi-envelope fs-4 text-primary" aria-hidden="true"></i>
+            <div>
+              <small class="text-muted d-block">Email</small>
+              <a class="text-decoration-none text-break" href="mailto:{{ c.email }}">{{ c.email }}</a>
+            </div>
+          </li>
+          <li class="list-group-item d-flex align-items-center gap-3 p-3">
+            <i class="bi bi-telephone fs-4 text-primary" aria-hidden="true"></i>
+            <div>
+              <small class="text-muted d-block">Teléfono</small>
+              @if (c.telefono) {
+                <a class="text-decoration-none" href="tel:{{ c.telefono }}">{{ c.telefono }}</a>
+              } @else {
+                <span>Sin teléfono registrado</span>
+              }
+            </div>
+          </li>
+          <li class="list-group-item d-flex align-items-center gap-3 p-3">
+            <i class="bi bi-building fs-4 text-primary" aria-hidden="true"></i>
+            <div>
+              <small class="text-muted d-block">Empresa</small>
+              <span>{{ c.empresa }}</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="card-footer bg-white d-flex justify-content-between p-3">
+          <a class="btn btn-outline-secondary" routerLink="/clientes">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver
+          </a>
+          <a class="btn btn-primary" [routerLink]="['/clientes', c.id, 'editar']">
+            <i class="bi bi-pencil" aria-hidden="true"></i> Editar
+          </a>
+        </div>
+      </div>
+    } @else if (!error()) {
+      <div class="text-center">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+      </div>
+    } @else {
+      <a class="btn btn-outline-secondary" routerLink="/clientes">Volver</a>
+    }
+  </div>
+</div>

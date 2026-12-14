@@ -1,12 +1,12 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { NotificacionService } from './services/notificacion.service';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterLink, RouterOutlet],
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('customer-manager-front');
+  protected readonly notificacion = inject(NotificacionService);
 }
